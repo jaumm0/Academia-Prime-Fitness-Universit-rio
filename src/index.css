@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-offwhite text-escuro font-corpo antialiased;
+  }
+  ::selection {
+    @apply bg-verde text-escuro;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-verde text-escuro
+      font-bold tracking-wide uppercase rounded-sm transition-all duration-300
+      hover:bg-verde/80 hover:shadow-punch border border-verde;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-transparent text-offwhite
+      font-bold tracking-wide uppercase rounded-sm transition-all duration-300
+      border-2 border-offwhite/70 hover:bg-terracota hover:border-terracota hover:text-offwhite;
+  }
+  .section-label {
+    @apply text-xs uppercase tracking-[0.3em] text-terracota font-bold;
+  }
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle grid texture for dark sections */
+.texture-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
